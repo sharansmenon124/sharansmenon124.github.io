@@ -122,3 +122,44 @@ h1 .typed-overlay { position: absolute; inset: 0; color: var(--forest); pointer-
   nav { gap: 12px; }
 }
 @media print { .theme-toggle { display: none; } .awaiting-reveal { opacity: 1!important; transform: none!important; } }
+
+.home header { position:absolute; z-index:3; inset:0 0 auto; color:#f7ede2; border:0; }
+.home header .theme-toggle { border-color:currentColor; color:#f7ede2; }
+.home .hero { position:relative; isolation:isolate; margin-inline:calc(50% - 50vw); min-height:100svh; display:flex; align-items:flex-end; background:#13251e; padding:120px 5vw max(12vh,65px); color:#f7ede2; overflow:hidden; }
+.home .hero .mission { position:absolute; inset:0; z-index:-1; background:transparent; padding:0; }
+.home .hero img { width:100%; height:100%; object-fit:cover; opacity:.65; }
+.home .hero .mission figcaption { position:absolute; bottom:8vh; right:4vw; gap:10px; }
+.home .hero h1 { font-size:clamp(4rem,18.3vw,30rem); line-height:.81; letter-spacing:-.075em; }
+.home .hero h1 .typed-overlay { color:#f7ede2; }
+.home .hero .kicker { margin-bottom:3vh; }
+.home .hero::after { content:""; position:absolute; bottom:-1px; left:-12%; width:124%; height:6vh; border-radius:50% 50% 0 0 / 100% 100% 0 0; background:var(--cream); }
+.home .lead { padding:2vh 0 9vh; }
+.home footer .bar { width:98%; flex-direction:column; align-items:flex-end; padding:2vh 0; }
+.signature { width:100%; height:50svh; display:block; overflow:visible; }
+@media(max-width:700px){.home .hero {padding-bottom:22vh}.home .hero .mission figcaption {bottom:9vh}.home .hero h1 {font-size:18.5vw}}
+.home .hero h1 {font-size:min(11.8vw,24vh);white-space:nowrap;line-height:.94}
+.home .hero .kicker {margin:1.6rem 0 0}
+.home .hero img {object-position:48% center}
+.home .signature {height:25svh}
+body header.floating {z-index:5;position:fixed;inset:12px 4% auto;margin:auto;max-width:1160px;background:var(--cream);color:var(--forest);border:1px solid var(--sage);border-radius:18px;box-shadow:0 10px 28px #09251538}
+body header.floating .bar {width:94%;min-height:56px}
+body header.floating .theme-toggle {color:var(--forest)}
+body header.floating .theme-toggle:hover {color:var(--cream)}
+.home :is(#work,#about) {scroll-margin-top:100px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:700px){.home .hero img {object-position:58% center}.home .hero h1 {font-size:14.5vw}}
+.home .hero {align-items:center;padding-block:100px 60px}
+.home .hero h1 {font-size:min(15.7vw,31svh);line-height:.91}
+body:not(.home) {padding-top:78px}
+body:not(.home) header {position:absolute;inset:0 0 auto}
+body:not(.home) header.floating {position:fixed;inset:12px 4% auto}
+.signature-wrap {width:100%;position:relative}
+.signature-light {position:absolute;inset:0;color:#ffcb85;opacity:0;pointer-events:none;mask-image:radial-gradient(circle 55px at var(--x) var(--y),black 5%,rgba(0,0,0,.8) 42%,transparent 100%);transition:opacity .18s}
+.signature-wrap.lit .signature-light {opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  header.floating {animation:header-drop .4s cubic-bezier(.2,.75,.2,1) both}
+  @keyframes header-drop {from{transform:translateY(calc(-100% - 16px));opacity:0}to{transform:none;opacity:1}}
+  ::view-transition-old(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-new(root){mix-blend-mode:normal;animation:theme-wash .65s cubic-bezier(.4,0,.2,1) both}
+  @keyframes theme-wash {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+}
