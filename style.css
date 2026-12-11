@@ -163,3 +163,17 @@ body:not(.home) header.floating {position:fixed;inset:12px 4% auto}
   ::view-transition-new(root){mix-blend-mode:normal;animation:theme-wash .65s cubic-bezier(.4,0,.2,1) both}
   @keyframes theme-wash {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 }
+
+/* Decorative terrain relief stays behind the type in both themes. */
+body { position:relative; isolation:isolate; min-height:100vh; }
+body::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:var(--forest); opacity:.085;
+  mask:url("assets/contours.svg") 0 0 / 720px 720px repeat; }
+footer { position:relative; isolation:isolate; }
+footer::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:var(--forest); opacity:.08; mask:url("assets/contours.svg") center / 720px 720px repeat; }
+.results-scroll { overflow-x:auto; margin-block:2rem; }
+.results-scroll table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.results-scroll caption { text-align:left; font-weight:600; margin-bottom:.7rem; }
+.results-scroll th,.results-scroll td { text-align:right; padding:.65rem; border-bottom:1px solid var(--sage); }
+.results-scroll :is(th,td):first-child { text-align:left; }
