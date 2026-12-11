@@ -1,0 +1,1 @@
+Start every portfolio change on the source branch. Switch to source and pull origin/source before editing. Commit and push updates to source, preserving the owner's edits. For approved public updates, integrate source into main and push main, then verify GitHub Pages. Keep preview-only work off main until publication is requested.
